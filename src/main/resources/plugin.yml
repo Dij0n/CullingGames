@@ -1,0 +1,24 @@
+name: JamieGamies
+depend: [PlaceholderAPI]
+version: '1.0'
+main: dijon.jamieGamies.JamieGamies
+api-version: '1.21'
+commands:
+  announce:
+    usage: /announce
+  points:
+    usage: /points
+  cteam:
+    usage: /cteam
+  tierset:
+    usage: /tierset
+  timmytoggle:
+    usage: /timmytoggle
+  value:
+    usage: /value
+  tmsg:
+    usage: /tmsg
+  gmsg:
+    usage: /gmsg
+  captureenable:
+    usage: /captureenable
