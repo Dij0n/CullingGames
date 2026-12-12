@@ -12,8 +12,6 @@ import dijon.jamieGamies.eye.EyeManager;
 import dijon.jamieGamies.kills.KillHandler;
 import dijon.jamieGamies.money.HUDRunnable;
 import dijon.jamieGamies.placeholders.*;
-import dijon.jamieGamies.placeholders.challenges.CaptchaModule;
-import dijon.jamieGamies.placeholders.challenges.MathModule;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -23,8 +21,6 @@ public final class JamieGamies extends JavaPlugin {
     public static JamieGamies INSTANCE;
     public static World mainWorld;
 
-    public static CaptchaModule captchaModule;
-    public static MathModule mathModule;
 
     @Override
     public void onEnable() {
@@ -39,11 +35,6 @@ public final class JamieGamies extends JavaPlugin {
         CraftingManager.initialize();
         EggManager.initialize();
 
-        captchaModule = new CaptchaModule(this);
-        captchaModule.start();
-
-        mathModule = new MathModule(this);
-        mathModule.start();
 
         new PlayerJoinListener();
         new PlayerChatListener();
@@ -63,11 +54,9 @@ public final class JamieGamies extends JavaPlugin {
         new ValueCommand();
         new TeamMsgCommand();
         new GameMsgCommand();
-        new HumanCommand();
         //new CaptureCommand();
 
         new HUDRunnable().runTaskTimer(JamieGamies.INSTANCE, 0, 1);
-        new ScaryRunnable().runTaskTimer(JamieGamies.INSTANCE, 0, 18000);
 
         if (Bukkit.getPluginManager().getPlugin("PlaceholderAPI") != null) {
             new PapiHandler().register();
@@ -80,8 +69,6 @@ public final class JamieGamies extends JavaPlugin {
         PlayerFileManager.saveData();
         TeamFileManager.saveData();
         CraftingManager.disable();
-        captchaModule.stop();
-        mathModule.stop();
         //CapturePointManager.disable();
     }
 }
