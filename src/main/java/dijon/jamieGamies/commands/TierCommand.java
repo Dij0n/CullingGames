@@ -31,6 +31,7 @@ public class TierCommand extends BasicCommand {
             case "tier2" -> Tier.TIER_2;
             case "tier3" -> Tier.TIER_3;
             case "tier4" -> Tier.TIER_4;
+            case "tiersg" -> Tier.SPECIAL;
             default -> Tier.TIER_5;
         };
 
@@ -46,7 +47,7 @@ public class TierCommand extends BasicCommand {
             return allPlayers();
         }
         if(strings.length == 2){
-            return List.of("tier1", "tier2", "tier3", "tier4", "tier5");
+            return List.of("tier1", "tier2", "tier3", "tier4", "tier5", "tiersg");
         }
 
         return List.of();

@@ -22,3 +22,5 @@ commands:
     usage: /gmsg
   captureenable:
     usage: /captureenable
+  captcha:
+    usage: /captcha

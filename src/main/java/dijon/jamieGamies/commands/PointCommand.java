@@ -44,7 +44,7 @@ public class PointCommand extends BasicCommand {
         }
 
         if(strings.length == 2){
-            return List.of(TeamManager.RED_TEAM.getName(), TeamManager.GREEN_TEAM.getName(), TeamManager.YELLOW_TEAM.getName());
+            return List.of(TeamManager.RED_TEAM.getName(), TeamManager.GREEN_TEAM.getName(), TeamManager.YELLOW_TEAM.getName(), TeamManager.EXILED_TEAM.getName());
         }
 
         return allPlayers();
@@ -108,3 +108,5 @@ public class PointCommand extends BasicCommand {
         return TeamManager.OTHER_TEAM;
     }
 }
+
+

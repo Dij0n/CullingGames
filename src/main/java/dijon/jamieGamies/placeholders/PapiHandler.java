@@ -38,6 +38,7 @@ public class PapiHandler extends PlaceholderExpansion {
             case "red_score" -> TeamManager.getBannerForTeam(TeamManager.RED_TEAM);
             case "green_score" -> TeamManager.getBannerForTeam(TeamManager.GREEN_TEAM);
             case "yellow_score" -> TeamManager.getBannerForTeam(TeamManager.YELLOW_TEAM);
+            case "exile_score" -> TeamManager.getBannerForTeam(TeamManager.EXILED_TEAM);
             case "value" -> PlayerDataManager.getAddedValueString(player.getUniqueId());
             default -> "";
         };

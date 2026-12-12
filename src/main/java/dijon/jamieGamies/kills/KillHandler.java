@@ -74,6 +74,7 @@ public class KillHandler extends BasicListener {
             case TIER_3 -> 15;
             case TIER_4 -> 10;
             case TIER_5 -> 5;
+            case SPECIAL -> 30;
         };
     }
 
@@ -84,6 +85,7 @@ public class KillHandler extends BasicListener {
             case TIER_3 -> 3;
             case TIER_4 -> 2;
             case TIER_5 -> 1;
+            case SPECIAL -> 6;
         };
     }
     

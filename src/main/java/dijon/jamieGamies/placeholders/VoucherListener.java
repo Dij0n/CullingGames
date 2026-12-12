@@ -28,12 +28,12 @@ public class VoucherListener extends BasicListener {
     private static final String VOUCHER_PREFIX = "ᴘᴏɪɴᴛ ᴠᴏᴜᴄʜᴇʀ. — ";
 
     private static final Map<String, Integer> VOUCHER_VALUES = Map.of(
-            "TIER 1",        25,
-            "TIER 2",        20,
-            "TIER 3",        15,
-            "TIER 4",        10,
-            "TIER 5",         5,
-            "SPECIAL GRADE", 50
+            "TIER 1", 25,
+            "TIER 2",20,
+            "TIER 3",15,
+            "TIER 4",10,
+            "TIER 5",5,
+            "SPECIAL GRADE",50
     );
 
     @EventHandler(priority = EventPriority.HIGH)

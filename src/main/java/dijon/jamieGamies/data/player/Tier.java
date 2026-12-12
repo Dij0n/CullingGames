@@ -8,7 +8,8 @@ public enum Tier {
     TIER_2("tier2"),
     TIER_3("tier3"),
     TIER_4("tier4"),
-    TIER_5("tier5");
+    TIER_5("tier5"),
+    SPECIAL("tiersg");
 
     final String luckGroup;
 

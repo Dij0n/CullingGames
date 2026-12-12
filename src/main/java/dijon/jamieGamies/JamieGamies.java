@@ -1,7 +1,5 @@
 package dijon.jamieGamies;
 
-import dijon.jamieGamies.capture.CapturePointListener;
-import dijon.jamieGamies.capture.CapturePointManager;
 import dijon.jamieGamies.commands.*;
 import dijon.jamieGamies.data.player.PlayerChatListener;
 import dijon.jamieGamies.data.player.PlayerFileManager;
@@ -14,6 +12,8 @@ import dijon.jamieGamies.eye.EyeManager;
 import dijon.jamieGamies.kills.KillHandler;
 import dijon.jamieGamies.money.HUDRunnable;
 import dijon.jamieGamies.placeholders.*;
+import dijon.jamieGamies.placeholders.challenges.CaptchaModule;
+import dijon.jamieGamies.placeholders.challenges.MathModule;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -22,6 +22,9 @@ public final class JamieGamies extends JavaPlugin {
 
     public static JamieGamies INSTANCE;
     public static World mainWorld;
+
+    public static CaptchaModule captchaModule;
+    public static MathModule mathModule;
 
     @Override
     public void onEnable() {
@@ -35,7 +38,12 @@ public final class JamieGamies extends JavaPlugin {
         EyeManager.initialize();
         CraftingManager.initialize();
         EggManager.initialize();
-        CapturePointManager.initialize();
+
+        captchaModule = new CaptchaModule(this);
+        captchaModule.start();
+
+        mathModule = new MathModule(this);
+        mathModule.start();
 
         new PlayerJoinListener();
         new PlayerChatListener();
@@ -44,7 +52,7 @@ public final class JamieGamies extends JavaPlugin {
         new CraftingListener();
         new HalfKeepInventoryListener();
         new VoucherListener();
-        new CapturePointListener();
+        //new CapturePointListener();
 
 
         new AnnounceCommand();
@@ -55,7 +63,8 @@ public final class JamieGamies extends JavaPlugin {
         new ValueCommand();
         new TeamMsgCommand();
         new GameMsgCommand();
-        new CaptureCommand();
+        new HumanCommand();
+        //new CaptureCommand();
 
         new HUDRunnable().runTaskTimer(JamieGamies.INSTANCE, 0, 1);
         new ScaryRunnable().runTaskTimer(JamieGamies.INSTANCE, 0, 18000);
@@ -71,6 +80,8 @@ public final class JamieGamies extends JavaPlugin {
         PlayerFileManager.saveData();
         TeamFileManager.saveData();
         CraftingManager.disable();
-        CapturePointManager.disable();
+        captchaModule.stop();
+        mathModule.stop();
+        //CapturePointManager.disable();
     }
 }

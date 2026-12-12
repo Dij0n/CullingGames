@@ -42,6 +42,7 @@ public class LuckpermsManager {
         removePlayerFromGroup(uuid, TeamManager.getLuckGroupOfTeam(TeamManager.RED_TEAM));
         removePlayerFromGroup(uuid, TeamManager.getLuckGroupOfTeam(TeamManager.GREEN_TEAM));
         removePlayerFromGroup(uuid, TeamManager.getLuckGroupOfTeam(TeamManager.YELLOW_TEAM));
+        removePlayerFromGroup(uuid, TeamManager.getLuckGroupOfTeam(TeamManager.EXILED_TEAM));
     }
 
     public static void addPlayerToTeamGroup(UUID uuid, CTeam team){
@@ -55,6 +56,7 @@ public class LuckpermsManager {
         removePlayerFromGroup(uuid, Tier.TIER_3.getLuckGroup());
         removePlayerFromGroup(uuid, Tier.TIER_4.getLuckGroup());
         removePlayerFromGroup(uuid, Tier.TIER_5.getLuckGroup());
+        removePlayerFromGroup(uuid, Tier.SPECIAL.getLuckGroup());
     }
 
     public static void addPlayerToTierGroup(UUID uuid, Tier tier){

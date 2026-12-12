@@ -14,9 +14,12 @@ public class TeamManager {
     public static final CTeam RED_TEAM = new CTeam("Red_Team", "red", 0xff0000);
     public static final CTeam GREEN_TEAM = new CTeam("Green_Team", "green", 0x00ff00);
     public static final CTeam YELLOW_TEAM = new CTeam("Yellow_Team", "yellow", 0xffff00);
+
+    public static final CTeam EXILED_TEAM = new CTeam("Exiled_Team", "exile", 0x000090);
+
     public static final CTeamEmpty OTHER_TEAM = new CTeamEmpty("No_Team", 0xcccccc);
 
-    public static final Set<CTeam> allTeams = Set.of(RED_TEAM, GREEN_TEAM, YELLOW_TEAM, OTHER_TEAM);
+    public static final Set<CTeam> allTeams = Set.of(RED_TEAM, GREEN_TEAM, YELLOW_TEAM, EXILED_TEAM, OTHER_TEAM);
 
     public static void initialize(){
 

@@ -66,7 +66,7 @@ public class TeamCommand extends BasicCommand {
         }
 
         if(strings.length == 3){
-            return List.of(TeamManager.RED_TEAM.getName(), TeamManager.GREEN_TEAM.getName(), TeamManager.YELLOW_TEAM.getName());
+            return List.of(TeamManager.RED_TEAM.getName(), TeamManager.GREEN_TEAM.getName(), TeamManager.YELLOW_TEAM.getName(), TeamManager.EXILED_TEAM.getName());
         }
 
         return allPlayers();
